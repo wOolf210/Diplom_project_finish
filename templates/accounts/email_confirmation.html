@@ -1,0 +1,4 @@
+Здравствуйте, {{ user.username }}!<br>
+Перейдите по ссылке, чтобы подтвердить свою почту:<br>
+<a href="http://{{ domain }}{% url 'accounts:activate' uidb64=uid token=token %}">
+Подтвердить Email</a>

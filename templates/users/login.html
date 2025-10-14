@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<section class="login container" style="max-width: 500px; margin-top: 60px;">
+  <h1 style="text-align:center; color:#38bdf8; margin-bottom: 20px;">Войти в аккаунт</h1>
+
+  <form method="post" style="background-color:#1e293b; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+    {% csrf_token %}
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      {{ form.as_p }}
+    </div>
+
+    <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 20px;">
+      Войти
+    </button>
+  </form>
+
+  <p style="text-align:center; margin-top: 20px; color:#cbd5e1;">
+    Нет аккаунта?
+    <a href="{% url 'users:register' %}" style="color:#38bdf8; text-decoration:none;">Создать</a>
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Удалить категорию{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 500px; margin-top: 50px; background-color: #1e293b; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.5);">
+    <h4 style="color: #ef4444; margin-bottom: 20px;">Удалить категорию "{{ category.name }}"?</h4>
+    <form method="post" style="display: flex; gap: 12px;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--danger">Удалить</button>
+        <a href="{% url 'catalog:category_list' %}" class="btn btn--ghost">Отмена</a>
+    </form>
+</div>
+{% endblock %}

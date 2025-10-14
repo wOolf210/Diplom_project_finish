@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<h1>Оформление заказа</h1>
+
+{% if cart_items %}
+<div class="card shadow-sm p-4 mb-4">
+    <h3>Ваши товары</h3>
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Цена за шт.</th>
+                <th>Количество</th>
+                <th>Итого</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.product.price }} ₸</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.product.price|floatformat:2|stringformat:"s"|add:item.quantity|stringformat:"s"|floatformat:2 }} ₸</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><strong>Итого: {{ total_price }} ₸</strong></p>
+
+    {% if discount %}
+    <p class="text-success">Промокод "{{ promocode_input }}" применён — скидка {{ discount }}%</p>
+    <p><strong>Итого со скидкой: {{ total_price_with_discount|floatformat:2 }} ₸</strong></p>
+    {% endif %}
+</div>
+
+<div class="card shadow-sm p-4">
+    <h3>Оформление заказа</h3>
+    <form method="post">
+        {% csrf_token %}
+        {% load crispy_forms_tags %}
+        {{ form|crispy }}
+
+        <button type="submit" class="btn btn-primary mt-3">Подтвердить заказ</button>
+    </form>
+</div>
+
+{% else %}
+<p>Ваша корзина пуста.</p>
+{% endif %}
+
+{% endblock %}
