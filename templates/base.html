@@ -1,20 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Cyber Shop{% endblock %}</title>
-
-    <!-- Основные стили -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#ffffff">
 </head>
+
 <body class="site">
 
 <header class="site__header">
+<!-- Блок сообщений -->
+{% if messages %}
+<div class="container">
+  {% for message in messages %}
+    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+      {{ message }}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
     <div class="container header__bar">
-        <nav class="nav" aria-label="Main navigation">
+        <nav class="nav" aria-label="Главная навигация">
+        <!-- Кнопка-бургер -->
+        <button class="nav__toggle" id="navToggle" aria-label="Меню">
+            ☰
+        </button>
             <!-- Левая часть -->
             <div class="nav__left">
                 <a class="brand" href="{% url 'home' %}">Cyber Shop</a>
@@ -28,7 +41,7 @@
                 {% if user.is_staff %}
                     <a class="nav__link" href="{% url 'catalog:product_add' %}">Добавить товар</a>
                     <a class="nav__link" href="{% url 'catalog:category_add' %}">Добавить категорию</a>
-                    <a class="nav__link" href="{% url 'orders:order_list' %}">Заказы</a>
+                    <a class="nav__link" href="{% url 'orders:order_list' %}">Все заказы</a>
                 {% endif %}
             </div>
 
@@ -36,10 +49,10 @@
             <div class="nav__right">
                 {% if user.is_authenticated %}
                     <span class="nav__user">{{ user.username }}</span>
-                    <!-- Корзина теперь из приложения orders -->
                     <a class="nav__link" href="{% url 'orders:cart' %}">Корзина</a>
                     <a class="nav__link" href="{% url 'orders:order_list' %}">Мои заказы</a>
-                    <form class="nav__form" method="post" action="{% url 'users:logout' %}">
+
+                    <form method="post" action="{% url 'users:logout' %}" class="nav__form">
                         {% csrf_token %}
                         <button type="submit" class="btn btn--danger">Выйти</button>
                     </form>
@@ -54,7 +67,8 @@
 
 <main class="site__main">
     <div class="container">
-        {% block content %}{% endblock %}
+        {% block content %}
+        {% endblock %}
     </div>
 </main>
 
@@ -63,6 +77,16 @@
         <small>&copy; {% now "Y" %} Cyber Shop. Все права защищены.</small>
     </div>
 </footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector(".nav");
+  const toggle = document.querySelector("#navToggle");
+  toggle.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+});
+</script>
 
 </body>
 </html>
+    

@@ -5,6 +5,7 @@ from catalog.models import Product
 
 User = get_user_model()
 
+# ✅ Статусы заказа
 ORDER_STATUS = [
     ('new', 'Новый'),
     ('processing', 'В обработке'),
@@ -12,6 +13,7 @@ ORDER_STATUS = [
     ('completed', 'Завершён'),
     ('cancelled', 'Отменён'),
 ]
+
 
 class Cart(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='cart')
@@ -51,7 +53,10 @@ class Order(models.Model):
         return f"Заказ #{self.id} — {self.user.username}"
 
     def get_total_price(self):
-        return sum(item.total_price() for item in self.items.all())
+        total = sum(item.total_price() for item in self.items.all())
+        if self.discount_percent > 0:
+            total -= total * (self.discount_percent / Decimal(100))
+        return total
 
 
 class OrderItem(models.Model):

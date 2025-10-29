@@ -1,58 +1,87 @@
 {% extends 'base.html' %}
-{% block title %}Детали заказа #{{ order.id }}{% endblock %}
+{% block title %}Заказ #{{ order.id }}{% endblock %}
 
 {% block content %}
-<h1>Детали заказа #{{ order.id }}</h1>
-<p><strong>Статус:</strong> {{ order.get_status_display }}</p>
-<p><strong>Дата:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+<div class="container order-detail-container">
+    <h2 class="page-title">🧾 Детали заказа №{{ order.id }}</h2>
 
-{% if order.items.exists %}
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Товар</th>
-            <th>Количество</th>
-            <th>Цена за шт.</th>
-            <th>Итого</th>
-        </tr>
-    </thead>
-    <tbody>
-    {% for item in order.items.all %}
-        <tr>
-            <td>
-                {% if item.product %}
-                    {{ item.product.name }}
+    <div class="order-info card-block">
+        <p><strong>Статус:</strong> {{ order.get_status_display }}</p>
+        <p><strong>Дата оформления:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+    </div>
+
+    <!-- ✅ Блок изменения статуса (доступен только модераторам и админам) -->
+    {% if user.is_staff or user.profile.role == 'admin' or user.profile.role == 'moderator' %}
+    <div class="card-block mt-3">
+        <h3>Изменить статус заказа</h3>
+        <form method="post" action="{% url 'orders:change_order_status' order.id %}">
+            {% csrf_token %}
+            <label for="status">Статус:</label>
+            <select name="status" id="status" class="form-select" style="margin-top: 5px; margin-bottom: 10px;">
+                {% for value, label in order_status_choices %}
+                    <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn-primary">💾 Сохранить</button>
+        </form>
+    </div>
+    {% endif %}
+    <!-- ✅ Конец блока изменения статуса -->
+
+    {% if order.items.exists %}
+        <div class="card-block mt-3">
+            <h3>Товары в заказе</h3>
+            <table class="cart-table mt-3">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Количество</th>
+                        <th>Цена за шт.</th>
+                        <th>Итого</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items.all %}
+                        <tr>
+                            <td>
+                                {% if item.product %}
+                                    {{ item.product.name }}
+                                {% else %}
+                                    <span class="text-muted">Удалённый товар</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.price }} ₸</td>
+                            <td>{{ item.total_price }} ₸</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-block mt-3">
+            <p><strong>Промокод:</strong>
+                {% if order.promocode %}
+                    <span class="text-success">{{ order.promocode }}</span> ({{ order.discount_percent }}% скидка)
                 {% else %}
-                    Удалённый товар
+                    <span class="text-muted">не применён</span>
                 {% endif %}
-            </td>
-            <td>{{ item.quantity }}</td>
-            <td>{{ item.price }}₸</td>
-            <td>{{ item.total_price }}₸</td>
-        </tr>
-    {% endfor %}
-    </tbody>
-</table>
+            </p>
 
-<p><strong>Промокод:</strong> 
-{% if order.promocode %}
-    {{ order.promocode }} ({{ order.discount_percent }}% скидка)
-{% else %}
-    нет
-{% endif %}
-</p>
+            <p><strong>Общая сумма:</strong>
+                {% if order.discount_percent > 0 %}
+                    <span class="text-accent">{{ order.total_price }} ₸</span> <span class="text-muted">(со скидкой)</span>
+                {% else %}
+                    <span class="text-accent">{{ order.total_price }} ₸</span>
+                {% endif %}
+            </p>
+        </div>
+    {% else %}
+        <div class="card-block">
+            <p>В этом заказе нет товаров.</p>
+        </div>
+    {% endif %}
 
-<p><strong>Общая сумма:</strong> 
-{% if order.discount_percent > 0 %}
-    {{ order.total_price }}₸ (учтена скидка)
-{% else %}
-    {{ order.total_price }}₸
-{% endif %}
-</p>
-
-{% else %}
-<p>В этом заказе нет товаров.</p>
-{% endif %}
-
-<a href="{% url 'orders:order_list' %}" class="btn btn-secondary mt-3">Вернуться к заказам</a>
+    <a href="{% url 'orders:order_list' %}" class="btn-ghost mt-3">← Вернуться к заказам</a>
+</div>
 {% endblock %}

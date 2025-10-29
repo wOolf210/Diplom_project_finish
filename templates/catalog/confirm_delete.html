@@ -2,13 +2,13 @@
 {% block title %}Удалить {{ type }}{% endblock %}
 
 {% block content %}
-<div class="container" style="margin-top: 40px;">
-    <div style="background-color: #1e293b; padding: 24px; border-radius: 12px;">
-        <h3 style="margin-bottom: 20px;">Вы уверены, что хотите удалить {{ type }} "{{ object }}"?</h3>
-        <form method="post" style="display: flex; gap: 12px;">
+<div class="page-container">
+    <div class="delete-card">
+        <h3>Вы уверены, что хотите удалить {{ type }} "<span class="highlight">{{ object }}</span>"?</h3>
+        <form method="post" class="delete-form">
             {% csrf_token %}
-            <button type="submit" class="btn btn--danger">Удалить</button>
-            <a href="{% url 'catalog:product_list' %}" class="btn btn--ghost">Отмена</a>
+            <button type="submit" class="btn-danger">Удалить</button>
+            <a href="{% url 'catalog:product_list' %}" class="btn-ghost">Отмена</a>
         </form>
     </div>
 </div>

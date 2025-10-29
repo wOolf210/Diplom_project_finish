@@ -22,9 +22,8 @@ INSTALLED_APPS = [
     'django_bootstrap5',
     'crispy_forms',
     'catalog',
-    'accounts',
     'orders',
-    'users',
+    'users'
 ]
 
 CRISPY_TEMPLATE_PACK = "bootstrap5"
@@ -87,7 +86,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR /'staticfiles'
-STATICFILES_DIRS = [BASE_DIR /"static"]
+STATICFILES_DIRS = [BASE_DIR /'static']
 
 MEDIA_URL='media/'
 MEDIA_ROOT = BASE_DIR/'media'
@@ -97,16 +96,23 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
-EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_HOST_USER = 'sunkar.abdrakhman0@gmail.com'
+EMAIL_HOST_PASSWORD = 'pocs yozg dkga eyvt'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-LOGIN_REDIRECT_URL = 'catalog:product_list'
-LOGOUT_REDIRECT_URL = 'accounts:login'
-LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'catalog:product_list'
+LOGIN_URL = 'users:login'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+CSRF_TRUSTED_ORIGINS = [
+    'http://127.0.0.1:8000',
+    'http://localhost:8000',
+]
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+

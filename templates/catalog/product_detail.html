@@ -2,32 +2,34 @@
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block content %}
-<div class="container" style="margin-top: 40px;">
-    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
-        <!-- Изображение продукта -->
-        <div style="flex: 1 1 300px; max-width: 400px;">
+<div class="product-page">
+    <div class="product-card">
+        <!-- Левая часть: изображение -->
+        <div class="product-image">
             {% if product.image %}
-                <img src="{{ product.image.url }}" style="width: 100%; border-radius: 12px;">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-image">Нет изображения</div>
             {% endif %}
         </div>
 
-        <!-- Информация о продукте -->
-        <div style="flex: 1 1 300px;">
-            <h2 style="margin-bottom: 16px;">{{ product.name }}</h2>
-            <p style="margin-bottom: 16px;">{{ product.description }}</p>
-            <h4 style="margin-bottom: 24px;">{{ product.price }} ₸</h4>
+        <!-- Правая часть: описание -->
+        <div class="product-info">
+            <h2>{{ product.name }}</h2>
+            <p class="product-description">{{ product.description }}</p>
+            <p class="product-price">{{ product.price }} ₸</p>
 
-            <!-- Кнопка добавления в корзину -->
+            <!-- Добавить в корзину -->
             <form method="post" action="{% url 'orders:add_to_cart' product.id %}">
                 {% csrf_token %}
-                <button type="submit" class="btn btn--primary">Добавить в корзину</button>
+                <button type="submit" class="btn-primary">Добавить в корзину</button>
             </form>
 
-            <!-- Кнопки для админа -->
+            <!-- Кнопки администратора -->
             {% if user.is_staff %}
-                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
-                    <a href="{% url 'catalog:product_edit' product.pk %}" class="btn btn--ghost">Редактировать</a>
-                    <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn--danger">Удалить</a>
+                <div class="admin-buttons">
+                    <a href="{% url 'catalog:product_edit' product.pk %}" class="btn-ghost">Редактировать</a>
+                    <a href="{% url 'catalog:product_delete' product.pk %}" class="btn-danger">Удалить</a>
                 </div>
             {% endif %}
         </div>

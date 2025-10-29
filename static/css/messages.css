@@ -1,0 +1,22 @@
+.django-message {
+    position: fixed;
+    top: 20px;
+    right: -400px;
+    background: #222;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: all 0.5s ease;
+    z-index: 1000;
+}
+.django-message.visible {
+    right: 20px;
+    opacity: 1;
+}
+
+/* Цвета по типу сообщений (по желанию) */
+.django-message.success { background: #28a745; }
+.django-message.error { background: #dc3545; }
+.django-message.info { background: #007bff; }
